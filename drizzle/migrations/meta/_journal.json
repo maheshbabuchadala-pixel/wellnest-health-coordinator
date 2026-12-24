@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798091162283,
+      "tag": "0000_healthcare_platform",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798091420851,
+      "tag": "0001_available_booking_slots",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798091620481,
+      "tag": "0002_staff_directory_privacy_and_revocation",
+      "breakpoints": true
+    }
+  ]
+}

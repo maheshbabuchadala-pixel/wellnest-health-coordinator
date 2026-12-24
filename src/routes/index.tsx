@@ -1,23 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import {createFileRoute} from '@tanstack/react-router';
+import {Dashboard} from '@/components/dashboard';
+import {directoryOptions} from '@/lib/directory';
+export const Route=createFileRoute('/')({loader:({context})=>context.queryClient.ensureQueryData(directoryOptions),component:Dashboard,head:()=>({meta:[{title:'Overview | HealthConnect AI'},{name:'description',content:'Your personal healthcare dashboard. Manage appointments, medical records, medicines and wellbeing.'},{property:'og:title',content:'HealthConnect AI — Your health, connected'},{property:'og:description',content:'A secure home for your care.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]})});

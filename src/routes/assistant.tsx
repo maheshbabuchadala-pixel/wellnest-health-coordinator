@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {AssistantPage} from '@/components/assistant-page';
+export const Route=createFileRoute('/assistant')({component:AssistantPage,head:()=>({meta:[{title:'AI health assistant | HealthConnect AI'},{name:'description',content:'General healthcare information and preventive care guidance. Not a diagnosis or prescription service.'},{property:'og:title',content:'AI health assistant | HealthConnect AI'},{property:'og:description',content:'A little clarity for your health.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]})});
