@@ -1,0 +1,3 @@
+import {Link,useRouter,type ErrorComponentProps} from '@tanstack/react-router';
+export function RouteError({reset}:ErrorComponentProps){const router=useRouter();return <div className="flex min-h-screen items-center justify-center p-5"><div className="panel max-w-md p-8 text-center"><h1 className="text-xl">Your care workspace could not load</h1><p className="my-4 text-muted-foreground">Check your connection, then try again. Your health information has not been changed.</p><button className="btn" onClick={()=>{router.invalidate();reset();}}>Try again</button></div></div>;}
+export function RouteNotFound(){return <div className="empty min-h-screen"><h1 className="text-2xl text-foreground">Page not found</h1><Link to="/" className="btn">Return to HealthConnect</Link></div>;}

@@ -22,6 +22,13 @@
       "when": 1798091620481,
       "tag": "0002_staff_directory_privacy_and_revocation",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798091847607,
+      "tag": "0003_hospital_live_notifications",
+      "breakpoints": true
     }
   ]
 }

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## HealthConnect architecture
+- Use TanStack Start with React and Tailwind; server routes run on Workers, not a separate Node/Express service, to match this project's hosting runtime.
+- Lovable Cloud owns authentication, PostgreSQL data and realtime; enforce healthcare access in RLS and transaction-safe SQL functions, not client role checks.
+- Keep staff roles in user_roles, and bootstrap the first super administrator only through an owner-authorized data change; signup always grants patient access.
+- Keep AI inference inside the authenticated assistant server route using the Gateway SDK; the assistant never reads patient records and never diagnoses or prescribes.
