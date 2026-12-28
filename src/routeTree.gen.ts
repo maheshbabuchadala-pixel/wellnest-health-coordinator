@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppointmentsRouteImport } from './routes/appointments'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as DoctorsRouteImport } from './routes/doctors'
+import { Route as KidsGamesRouteImport } from './routes/kids-games'
 import { Route as ManagementRouteImport } from './routes/management'
 import { Route as MedicinesRouteImport } from './routes/medicines'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -38,6 +39,11 @@ const AssistantRoute = AssistantRouteImport.update({
 const DoctorsRoute = DoctorsRouteImport.update({
   id: '/doctors',
   path: '/doctors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KidsGamesRoute = KidsGamesRouteImport.update({
+  id: '/kids-games',
+  path: '/kids-games',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManagementRoute = ManagementRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/appointments': typeof AppointmentsRoute
   '/assistant': typeof AssistantRoute
   '/doctors': typeof DoctorsRoute
+  '/kids-games': typeof KidsGamesRoute
   '/management': typeof ManagementRoute
   '/medicines': typeof MedicinesRoute
   '/profile': typeof ProfileRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/appointments': typeof AppointmentsRoute
   '/assistant': typeof AssistantRoute
   '/doctors': typeof DoctorsRoute
+  '/kids-games': typeof KidsGamesRoute
   '/management': typeof ManagementRoute
   '/medicines': typeof MedicinesRoute
   '/profile': typeof ProfileRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/appointments': typeof AppointmentsRoute
   '/assistant': typeof AssistantRoute
   '/doctors': typeof DoctorsRoute
+  '/kids-games': typeof KidsGamesRoute
   '/management': typeof ManagementRoute
   '/medicines': typeof MedicinesRoute
   '/profile': typeof ProfileRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/assistant'
     | '/doctors'
+    | '/kids-games'
     | '/management'
     | '/medicines'
     | '/profile'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/assistant'
     | '/doctors'
+    | '/kids-games'
     | '/management'
     | '/medicines'
     | '/profile'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/assistant'
     | '/doctors'
+    | '/kids-games'
     | '/management'
     | '/medicines'
     | '/profile'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   AppointmentsRoute: typeof AppointmentsRoute
   AssistantRoute: typeof AssistantRoute
   DoctorsRoute: typeof DoctorsRoute
+  KidsGamesRoute: typeof KidsGamesRoute
   ManagementRoute: typeof ManagementRoute
   MedicinesRoute: typeof MedicinesRoute
   ProfileRoute: typeof ProfileRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/doctors'
       fullPath: '/doctors'
       preLoaderRoute: typeof DoctorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kids-games': {
+      id: '/kids-games'
+      path: '/kids-games'
+      fullPath: '/kids-games'
+      preLoaderRoute: typeof KidsGamesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/management': {
@@ -240,6 +260,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppointmentsRoute: AppointmentsRoute,
   AssistantRoute: AssistantRoute,
   DoctorsRoute: DoctorsRoute,
+  KidsGamesRoute: KidsGamesRoute,
   ManagementRoute: ManagementRoute,
   MedicinesRoute: MedicinesRoute,
   ProfileRoute: ProfileRoute,

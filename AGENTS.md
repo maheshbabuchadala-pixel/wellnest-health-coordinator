@@ -34,3 +34,6 @@ use the editor.
 - Lovable Cloud owns authentication, PostgreSQL data and realtime; enforce healthcare access in RLS and transaction-safe SQL functions, not client role checks.
 - Keep staff roles in user_roles, and bootstrap the first super administrator only through an owner-authorized data change; signup always grants patient access.
 - Keep AI inference inside the authenticated assistant server route using the Gateway SDK; the assistant never reads patient records and never diagnoses or prescribes.
+
+## Children's games
+- Keep the children's game website isolated at /kids-games with session-only gameplay and scoped styles; it must not change the healthcare pages or store children's personal data.
